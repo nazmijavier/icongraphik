@@ -394,7 +394,7 @@ for (const [mode, t] of Object.entries(themes)) {
 }
 
 // ---------- README counts ----------
-const readmePath = rel("README.md");
+const readmePath = rel("MEYA.md");
 if (fs.existsSync(readmePath)) {
   let md = fs.readFileSync(readmePath, "utf8");
   md = md.replace(/(<!--count-->)[\s\S]*?(<!--\/count-->)/g, `$1${total}$2`);
