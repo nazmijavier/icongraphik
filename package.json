@@ -1,11 +1,11 @@
 {
   "name": "meya-icons",
   "version": "2.0.0",
-  "description": "Open-source icons by Meya Lab. Outline and Duotone, 24\u00d724 grid, currentColor.",
+  "description": "IconGraphik legacy Meya Icons package. Outline and Duotone, 24\u00d724 grid, currentColor.",
   "license": "MIT",
   "type": "module",
   "author": "Meya Lab <hello@meyalab.com> (https://meyalab.com)",
-  "homepage": "https://icons.meyalab.com",
+  "homepage": "https://icongraphik.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nazmijavier/meya-icons.git"
@@ -23,7 +23,8 @@
   "files": [
     "icons",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "MEYA.md"
   ],
   "scripts": {
     "import": "node scripts/import.mjs",
