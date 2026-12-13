@@ -1,7 +1,7 @@
 {
-  "name": "icongraphik",
+  "name": "meya-icons",
   "version": "2.0.0",
-  "description": "IconGraphik: free Outline and Duotone icon sources (MIT), shadcn registry and framework packages. 24×24 grid, currentColor.",
+  "description": "Legacy IconGraphik icons (meya-icons): Outline and Duotone SVGs and React components on a 24×24 grid, using currentColor.",
   "license": "MIT",
   "type": "module",
   "author": "IconGraphik (https://icongraphik.com)",
@@ -30,7 +30,6 @@
   ],
   "scripts": {
     "import": "node scripts/import.mjs",
-    "build": "node scripts/build.mjs",
     "pack": "node scripts/package.mjs",
     "outline": "node scripts/outline.mjs",
     "guard": "node scripts/guard.mjs",
