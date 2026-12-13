@@ -127,6 +127,6 @@ The script uses only the Python standard library. It writes the Outline registry
 
 The icon sources in [`icongraphik/`](icongraphik/) are [MIT](icongraphik/LICENSE): use them in personal, commercial and client work. Other free assets downloaded from [icongraphik.com](https://icongraphik.com) follow the terms shown on the site. Pro styles and Pro illustrations are not part of this repository and are licensed only to Pro members.
 
-## Existing Meya Icons projects
+## Legacy package
 
-The original `meya-icons` package and its [SVG paths](icons/) stay available for existing projects. See the [legacy documentation](MEYA.md) for usage and credits.
+Projects that already use the original `meya-icons` npm package and its [SVG paths](icons/) keep working. See the [legacy documentation](LEGACY.md).
