@@ -1,28 +1,30 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img alt="Meya Icons 2.0" src="./assets/banner-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.png">
+  <img alt="IconGraphik" src="./assets/readme/hero-light.png" width="100%">
 </picture>
 
-# Meya Icons
+# IconGraphik legacy package
 
-Meya Icons is a free, open-source set of <!--count-->3072<!--/count--> icons drawn by [Meya Lab](https://meyalab.com), in <!--stylenames-->**Outline** and **Duotone**<!--/stylenames--> styles. Every icon sits on a 24 × 24 grid and uses `currentColor`, so it picks up the text color around it. Icons are drawn with a 1.3 px stroke with round caps and joins, and ship with that stroke outlined into shapes, so they look the same in every app and at every size.
+The `meya-icons` npm package is the original free IconGraphik set, kept for existing projects: <!--count-->3072<!--/count--> icons in <!--stylenames-->**Outline** and **Duotone**<!--/stylenames--> styles. Every icon sits on a 24 × 24 grid and uses `currentColor`, so it picks up the text color around it. Icons are drawn with a 1.3 px stroke with round caps and joins, and ship with that stroke outlined into shapes, so they look the same in every app and at every size.
 
 [![npm](https://img.shields.io/npm/v/meya-icons?style=flat-square&color=1BA4FF&label=npm)](https://www.npmjs.com/package/meya-icons)
 [![Icons](https://img.shields.io/badge/icons-3072-121212?style=flat-square)](#categories)
-[![Version](https://img.shields.io/badge/version-2.0-1BA4FF?style=flat-square)](https://github.com/nazmijavier/meya-icons/releases)
+[![Version](https://img.shields.io/badge/version-2.0-1BA4FF?style=flat-square)](https://github.com/nazmijavier/icongraphik/releases)
 [![License](https://img.shields.io/badge/license-MIT-737373?style=flat-square)](./LICENSE)
 
-**[Browse and copy the icons](https://icons.meyalab.com/)** · **[Figma plugin](https://www.figma.com/community/plugin/1685393903679180914)** · **[Hire Meya Lab](https://meyalab.com/contact)**
+**[Browse IconGraphik](https://icongraphik.com/library)** · **[Figma plugin](https://www.figma.com/community/plugin/1685393903679180914)** · **[Custom work](https://icongraphik.com/custom)**
+
+Starting a new project? Use the IconGraphik sources, shadcn registry and framework packages in the [README](./README.md).
 
 <!--previews-->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-outline-dark.svg">
-  <img alt="A sample of Meya Icons in the Outline style" src="./assets/preview-outline-light.svg" width="100%">
+  <img alt="A sample of IconGraphik icons in the Outline style" src="./assets/preview-outline-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-duotone-dark.svg">
-  <img alt="A sample of Meya Icons in the Duotone style" src="./assets/preview-duotone-light.svg" width="100%">
+  <img alt="A sample of IconGraphik icons in the Duotone style" src="./assets/preview-duotone-light.svg" width="100%">
 </picture>
 <!--/previews-->
 
@@ -47,12 +49,12 @@ Meya Icons is a free, open-source set of <!--count-->3072<!--/count--> icons dra
 
 Outline, Duotone, Stroke, Sharp and Filled use `currentColor`; Cursors and Flags carry their own colors. Duotone tints use `fill-opacity`, so both tones follow the one color you set.
 
-Since 2.0, Outline and Duotone have their strokes outlined into solid shapes, so the line weight is fixed at 1.3 px. Live strokes you can make thinner or bolder are the **Stroke** style in [Meya Icons Pro](https://icons.meyalab.com/pricing). Releases before 2.0 keep their strokes and stay MIT.
+Since 2.0, Outline and Duotone have their strokes outlined into solid shapes, so the line weight is fixed at 1.3 px. Live strokes you can make thinner or bolder are the **Stroke** style in [IconGraphik Pro](https://icongraphik.com/pricing). Releases before 2.0 keep their strokes and stay MIT.
 
 ## Get the icons
 
-- **Copy one icon.** Open the [website](https://icons.meyalab.com/), choose a style, search, pick an icon, and copy it as SVG or as a React component. You can change the size and color before you copy.
-- **Use them in Figma.** Install [Meya Icons for Figma](https://www.figma.com/community/plugin/1685393903679180914) from the Community and place icons straight onto your canvas.
+- **Copy one icon.** Open the [Library](https://icongraphik.com/library), choose a style, search, pick an icon, and copy it as SVG or as a React component. You can change the size and color before you copy.
+- **Use them in Figma.** Install the [IconGraphik Figma plugin](https://www.figma.com/community/plugin/1685393903679180914) from the Community and place icons straight onto your canvas.
 
 - **Install the package.**
 
@@ -183,7 +185,7 @@ It writes `dist/`, which is what gets published.
 The website is static pages in [`docs/`](./docs) plus a few functions in [`api/`](./api), hosted on Cloudflare Workers (see [`wrangler.jsonc`](./wrangler.jsonc) and [`worker.js`](./worker.js)). Workers static assets serve `docs/` and nothing else from the repository; requests to `/api/*` run the functions:
 
 - `api/geo` returns the visitor's country. The pricing page no longer calls it: Pro is $29 paid once, shown in US dollars to everyone.
-- `api/auth/*` is the Pro login. Customers get a sign-in code from Polar by email (or use their Pro license key); the functions check with Polar that they hold the Meya Icons Pro benefit and keep a signed session cookie. Access is re-checked daily.
+- `api/auth/*` is the Pro login. Customers get a sign-in code from Polar by email (or use their Pro license key); the functions check with Polar that they hold the Pro benefit and keep a signed session cookie. Access is re-checked daily.
 - `api/pro` serves one Pro SVG at a time to signed-in customers, read from the private `meya-icons-pro` repository, so they can copy Pro icons from the site.
 - An access code opens Pro without a Polar purchase (the owner's own): it goes in the license-key field, on the site and in the Figma plugin. `PRO_ACCESS_CODES` in `wrangler.jsonc` lists the allowed codes as `label:hash` pairs, only their SHA-256 hashes, so the codes themselves are never in the repository (see `api/_lib/access.js`). `node scripts/access-code.mjs <label>` makes a new code and its pair; remove a pair and deploy to revoke a code, which ends its sessions on their next request.
 - `api/plugin/*` is the same login and `api/pro` for the Figma plugin. The plugin's window has no origin of its own, so it can't use the cookie: `license` and `session` hand it a signed token instead, which it keeps in Figma's client storage and sends as `Authorization: Bearer`. `me` checks the token, `pro` serves the Pro SVGs. These routes answer any origin (CORS), which is safe because they never read the cookie. A token renewed by the daily re-check comes back in the `X-Meya-Token` header.
@@ -198,15 +200,8 @@ Each function takes a Web `Request` and returns a `Response`, the form Vercel al
 
 The free icons and the code are released under the [MIT License](./LICENSE). You can use them in personal and commercial projects. Credit is appreciated but not required.
 
-Meya Icons Pro is not open source. The Pro styles and their previews in `docs/pro/` are © Meya Lab, all rights reserved, and licensed only to Pro customers. See [NOTICE.md](./NOTICE.md) for what the MIT License covers.
+IconGraphik Pro is not open source. The Pro styles and their previews in `docs/pro/` are © IconGraphik, all rights reserved, and licensed only to Pro customers. See [NOTICE.md](./NOTICE.md) for what the MIT License covers.
 
 ---
 
-<a href="https://meyalab.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-white.svg">
-    <img src="./assets/wordmark.svg" alt="Meya Lab Studio" height="18">
-  </picture>
-</a>
-
-Made by [Meya Lab](https://meyalab.com), a design studio that builds brands, websites and apps. Need a custom icon set? [Hire us](https://meyalab.com/contact).
+Made by [IconGraphik](https://icongraphik.com). Need icons or illustrations made only for your product? [Start a custom project](https://icongraphik.com/custom).

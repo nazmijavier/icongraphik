@@ -394,7 +394,7 @@ for (const [mode, t] of Object.entries(themes)) {
 }
 
 // ---------- README counts ----------
-const readmePath = rel("MEYA.md");
+const readmePath = rel("LEGACY.md");
 if (fs.existsSync(readmePath)) {
   let md = fs.readFileSync(readmePath, "utf8");
   md = md.replace(/(<!--count-->)[\s\S]*?(<!--\/count-->)/g, `$1${total}$2`);
@@ -411,7 +411,7 @@ if (fs.existsSync(readmePath)) {
   ].join("\n");
   md = md.replace(/(<!--styles-->)[\s\S]*?(<!--\/styles-->)/, `$1\n${styleRows}\n$2`);
   const previews = lineStyles
-    .map((st) => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-${st.id}-dark.svg">\n  <img alt="A sample of Meya Icons in the ${st.label} style" src="./assets/preview-${st.id}-light.svg" width="100%">\n</picture>`)
+    .map((st) => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-${st.id}-dark.svg">\n  <img alt="A sample of IconGraphik icons in the ${st.label} style" src="./assets/preview-${st.id}-light.svg" width="100%">\n</picture>`)
     .join("\n\n");
   md = md.replace(/(<!--previews-->)[\s\S]*?(<!--\/previews-->)/, `$1\n${previews}\n$2`);
   md = md.replace(/(<!--stylenames-->)[\s\S]*?(<!--\/stylenames-->)/g, `$1${lineStyles.map((st) => `**${st.label}**`).join(", ").replace(/, ([^,]*)$/, " and $1")}$2`);
